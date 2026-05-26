@@ -1,0 +1,220 @@
+/* --- Imports & Variables --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-dark: #0a0c10;
+    --accent-pink: #ff0075;
+    --accent-cyan: #00f2ff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+}
+
+/* --- Global Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- Section Styling --- */
+section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    color: transparent;
+    animation: fadeIn 1.5s ease-out;
+}
+
+/* --- Navbar Styling --- */
+#navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 0;
+    background: transparent;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+}
+
+/* Scrolled State: The colors change here */
+#navbar.scrolled {
+    padding: 15px 0;
+    background: rgba(10, 12, 16, 0.85); /* Solidifies the background */
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--accent-cyan); /* Neon bottom border on scroll */
+    box-shadow: 0 10px 40px rgba(0, 242, 255, 0.2); /* Cyan glow */
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 50px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--accent-pink);
+    text-shadow: 0 0 10px var(--accent-pink);
+}
+
+/* --- Nav Links --- */
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 40px;
+    position: relative;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+/* Scroll Change: Make links brighter when scrolled */
+#navbar.scrolled .nav-links li a {
+    color: var(--text-main);
+}
+
+.nav-links li a i {
+    margin-right: 10px;
+    color: var(--accent-cyan);
+}
+
+.nav-links li a:hover {
+    color: var(--accent-cyan);
+    text-shadow: 0 0 8px var(--accent-cyan);
+}
+
+/* Sliding Underline */
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-pink);
+    transition: width 0.3s ease;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+/* --- Mobile Menu --- */
+.nav-toggle { display: none; }
+
+@media screen and (max-width: 768px) {
+    .nav-container { padding: 0 20px; }
+
+    .nav-toggle-label {
+        display: block;
+        cursor: pointer;
+        font-size: 1.8rem;
+        color: var(--accent-cyan);
+        z-index: 1001;
+    }
+
+    .close-icon { display: none; }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: var(--bg-dark);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.5s;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+
+    .nav-toggle:checked ~ .nav-links { right: 0; }
+    
+    .nav-toggle:checked ~ .nav-toggle-label .menu-icon { display: none; }
+    .nav-toggle:checked ~ .nav-toggle-label .close-icon { display: block; }
+
+    .nav-links li { margin: 20px 0; }
+}
+
+/* --- Footer Section --- */
+footer {
+    background: #050608;
+    padding: 50px 20px;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+}
+
+.footer-content h2 {
+    color: var(--accent-cyan);
+    margin-bottom: 20px;
+}
+
+.social-icons {
+    margin: 20px 0;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--accent-pink);
+    transform: translateY(-5px);
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

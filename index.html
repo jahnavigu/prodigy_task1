@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prodigy Task 1 - Interactive Nav</title>
+
+    <!-- Font Awesome CDN Link -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Your Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav id="navbar">
+      <div class="nav-container">
+        <div class="logo">Prodigy<span>Intern</span></div>
+
+        <!-- Mobile Menu Toggle -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="nav-toggle-label">
+          <!-- Using Font Awesome icons here now that the CDN is added -->
+          <i class="fa-solid fa-bars menu-icon"></i>
+          <i class="fa-solid fa-xmark close-icon"></i>
+        </label>
+
+        <ul class="nav-links">
+          <li>
+            <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+          </li>
+          <li>
+            <a href="#about"><i class="fa-solid fa-user"></i> About</a>
+          </li>
+          <li>
+            <a href="#services"
+              ><i class="fa-solid fa-briefcase"></i> Services</a
+            >
+          </li>
+          <li>
+            <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <section id="home"><h1>Welcome Home</h1></section>
+    <section id="about"><h1>About Me</h1></section>
+    <section id="services"><h1>My Services</h1></section>
+    <section id="contact"><h1>Get In Touch</h1></section>
+    <!-- ... all your sections ... -->
+
+    <footer>
+      <div class="footer-content">
+        <h2>Prodigy<span>Intern</span></h2>
+        <p>Building interactive experiences for the future.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-github"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 Jahnavi | Prodigy InfoTech Task 1</p>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
